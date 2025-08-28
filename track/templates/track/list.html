@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<h1>All Tracks</h1>
+<ul>
+    {% for track in tracks %}
+    <li>{{track.name}}</li>
+    {% endfor %}
+</ul>
+<img src="{% static 'imgs/photo 4.jpg' %}">
+<a href="{% url 'inserttrack' %}">Insert New Track</a>
+<!-- <script src="{% static 'js/asd.js' %}"></script> -->
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<table width="100%" border="1">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Action</th>
+    </tr>
+    {% for track in tracks %}
+    <tr>
+        <td>{{track.id}}</td>
+        <td>{{track.name}}</td>
+        <td>
+            <a href="">update</a>
+            <a href="">delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

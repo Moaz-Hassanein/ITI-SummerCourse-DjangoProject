@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<h1>All Trainees</h1>
+<ul>
+    {% for trainee in trainees %}
+    <li>{{trainee.name}}</li>
+    {% endfor %}
+</ul>
+<img src="{% static 'imgs/photo 4.jpg' %}">
+<a href="{% url 'inserttrainee' %}">Insert New Trainee</a>
+<!-- <script src="{% static 'js/asd.js' %}"></script> -->
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<table width="100%" border="1">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Image</th>
+    </tr>
+    {% for trainee in trainees %}
+    <tr>
+        <td>{{trainee.id}}</td>
+        <td>{{trainee.name}}</td>
+        <td>{{trainee.email}}</td>
+        <td><img src="{{trainee.image.url}}" alt="photo"></td>
+        <td>
+            <a href="">update</a>
+            <a href="">delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}
